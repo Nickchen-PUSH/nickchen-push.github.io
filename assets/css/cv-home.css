@@ -688,13 +688,6 @@ html {
     linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(238, 249, 243, 0.72));
 }
 
-.cv-section--experience .cv-org__logo--tsinghua {
-  border-color: rgba(102, 45, 145, 0.14);
-  background:
-    radial-gradient(circle at 18% 16%, rgba(102, 45, 145, 0.14), transparent 44%),
-    linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(246, 239, 251, 0.74));
-}
-
 .cv-section--experience .cv-org__logo--supercomputing {
   border-color: rgba(33, 111, 176, 0.15);
   background:
