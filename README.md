@@ -19,7 +19,10 @@ Then open `http://127.0.0.1:4173/`.
 - `_layouts/post.html`: standalone article layout using the same visual language as the homepage.
 - `assets/css/cv-home.css`: shared homepage, modal, tag, and post styles.
 - `assets/js/cv-home.js`: homepage motion and writing modal behavior.
-- `assets/files/Resume-Haoquan_Chen-202608.pdf`: downloadable resume.
+- `resume.pdf`: current public resume. All download links use `resume_url` in `_config.yml`.
+- `assets/files/Resume-Haoquan_Chen-202608.pdf`: compatibility copy for previously shared links.
+
+To update the resume, replace `resume.pdf`, then run `cp resume.pdf assets/files/Resume-Haoquan_Chen-202608.pdf` and commit both together. Use Git history for previous versions instead of creating dated URLs.
 
 ## Build
 
