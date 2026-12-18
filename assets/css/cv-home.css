@@ -847,7 +847,7 @@ html {
 .cv-section--projects {
   --cv-section-bg:
     radial-gradient(circle at 8% 30%, rgba(104, 180, 185, 0.13), transparent 30%),
-    linear-gradient(180deg, #172028 0%, #212a2d 78%, #f5efe4 100%);
+    linear-gradient(180deg, #172028 0%, #212a2d calc(100% - 44px), #f5efe4 100%);
   color: #fff;
 }
 
@@ -915,18 +915,24 @@ html {
   isolation: isolate;
 }
 
+.cv-project--yatcc {
+  grid-column: 1 / -1;
+  min-height: 0;
+  padding-right: 30%;
+}
+
 .cv-project--yatcc::before {
   position: absolute;
   right: clamp(12px, 4vw, 34px);
-  bottom: 10px;
+  top: 12%;
   z-index: 0;
-  width: min(44%, 240px);
-  aspect-ratio: 1;
+  width: 24%;
+  height: 76%;
   content: "";
   background: url("/assets/img/projects/yatcc.png") center / contain no-repeat;
   filter: drop-shadow(0 24px 42px rgba(121, 54, 179, 0.42));
-  opacity: 0;
-  transform: translate3d(18px, 24px, 0) scale(0.86) rotate(-6deg);
+  opacity: 0.8;
+  transform: scale(0.94) rotate(-4deg);
   transition: opacity 260ms ease, transform 260ms ease;
 }
 
@@ -936,17 +942,29 @@ html {
 
 .cv-project--game {
   display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
-  gap: 36px;
-  align-items: center;
-  min-height: 240px;
+  grid-template-rows: auto 1fr;
+  gap: 20px;
+  min-width: 0;
+  min-height: 0;
 }
 
 .cv-project__preview {
-  width: 100%;
-  max-height: 220px;
+  grid-row: 1;
+  width: min(100%, 380px);
+  height: clamp(120px, 12vw, 160px);
+  justify-self: center;
   object-fit: contain;
+}
+
+.cv-project__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.cv-project__copy .cv-tags {
+  margin-top: auto;
+  padding-top: 16px;
 }
 
 .cv-project__cta {
@@ -969,8 +987,8 @@ html {
 
 .cv-project--yatcc:hover::before,
 .cv-project--yatcc:focus-visible::before {
-  opacity: 0.48;
-  transform: translate3d(0, 0, 0) scale(1) rotate(-3deg);
+  opacity: 1;
+  transform: scale(1);
 }
 
 .cv-project--yatcc:hover::after,
@@ -2165,10 +2183,6 @@ a.cv-friend:focus-visible {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .cv-projects {
-    grid-template-columns: 1fr;
-  }
-
   .cv-publications {
     grid-template-columns: 1fr;
   }
@@ -2217,7 +2231,6 @@ a.cv-friend:focus-visible {
 
   .cv-proof,
   .cv-publications,
-  .cv-projects,
   .cv-awards,
   .cv-skills,
   .cv-writing {
@@ -2239,16 +2252,6 @@ a.cv-friend:focus-visible {
 
   .cv-identity {
     width: min(350px, 100%);
-  }
-
-  .cv-project--game {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  .cv-project__preview {
-    width: min(100%, 420px);
-    justify-self: center;
   }
 
   .cv-item {
@@ -2276,6 +2279,24 @@ a.cv-friend:focus-visible {
 
   .cv-post-modal__body {
     padding: 62px 22px 36px;
+  }
+}
+
+@media (max-width: 760px) {
+  .cv-projects {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cv-project--yatcc {
+    padding-right: 26px;
+  }
+
+  .cv-project--yatcc::before {
+    display: none;
+  }
+
+  .cv-project--game {
+    gap: 12px;
   }
 }
 
